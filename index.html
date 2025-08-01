@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Manager</title>
+
+  <!-- Funny Font added to give some style -->
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Bangers', cursive;
+      background-color: #f0f0f0;
+      color: #000;
+      padding: 20px;
+    }
+
+    /*  Dark mode asthetic */
+    body.dark {
+      background-color: #222;
+      color: #fff;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    /*  Toggle on/off switch area */
+    .theme-toggle {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0 20px;
+      gap: 10px;
+    }
+
+    .task-form input,
+    .task-form select,
+    .task-form button {
+      margin: 5px;
+      padding: 8px;
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    .task-list {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 5px;
+    }
+
+    .dark .task-list {
+      background: #333;
+    }
+
+    .task {
+      border-bottom: 1px solid #ccc;
+      padding: 10px 0;
+    }
+
+    /* Aerea for the colour level of necessity */
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 0.75em;
+      font-weight: bold;
+      border-radius: 5px;
+      color: white;
+      text-transform: uppercase;
+    }
+
+    .badge.low { background-color: green; }
+    .badge.medium { background-color: orange; }
+    .badge.high { background-color: red; }
+  </style>
+</head>
+<body>
+  <h1>Task Manager</h1>
+
+  <!-- Toggle between day and night theme -->
+  <div class="theme-toggle">
+    <label for="themeToggle">🌙 Dark Mode</label>
+    <input type="checkbox" id="themeToggle">
+  </div>
+
+  <!-- Creating the task -->
+  <div class="task-form">
+    <input type="text" id="title" placeholder="Title">
+    <input type="text" id="description" placeholder="Description">
+    <input type="date" id="dueDate">
+
+    <select id="priority">
+      <option value="low">Low</option>
+      <option value="medium" selected>Medium</option>
+      <option value="high">High</option>
+    </select>
+
+    <select id="status">
+      <option value="pending" selected>Pending</option>
+      <option value="completed">Completed</option>
+    </select>
+
+    <button onclick="addTask()">Add Task</button>
+  </div>
+
+  <!-- Area to filter options -->
+  <div class="controls">
+    <label for="filterStatus">Filter by Status:</label>
+    <select id="filterStatus">
+      <option value="all">All</option>
+      <option value="pending">Pending</option>
+      <option value="completed">Completed</option>
+    </select>
+
+    <label for="sortOption">Sort by:</label>
+    <select id="sortOption">
+      <option value="none">None</option>
+      <option value="priority">Priority</option>
+      <option value="dueDate">Due Date</option>
+    </select>
+  </div>
+
+  <!-- Tasks -->
+  <div class="task-list" id="taskList"></div>
+
+  <!-- Renderer for Jaca script logic -->
+  <script src="./renderer.js"></script>
+</body>
+</html>
